@@ -174,6 +174,7 @@ private:
 		TK_OP_BIT_OR,
 		TK_OP_BIT_XOR,
 		TK_OP_BIT_INVERT,
+		TK_OP_VECTOR,
 		TK_INPUT,
 		TK_EOF,
 		TK_ERROR,

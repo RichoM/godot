@@ -910,6 +910,11 @@ Error Expression::_get_token(Token &r_token) {
 
 				return OK;
 			};
+			case '@': {
+				r_token.type = TK_OP_VECTOR;
+
+				return OK;
+			};
 			case '\'':
 			case '"': {
 				String str;
@@ -1717,6 +1722,9 @@ Expression::ENode *Expression::_parse_expression() {
 			case TK_OP_BIT_INVERT:
 				op = Variant::OP_BIT_NEGATE;
 				break;
+			case TK_OP_VECTOR:
+				op = Variant::OP_VECTOR;
+				break;
 			default: {
 			};
 		}
@@ -1813,6 +1821,10 @@ Expression::ENode *Expression::_parse_expression() {
 					break;
 				case Variant::OP_NOT_EQUAL:
 					priority = 8;
+					break;
+
+				case Variant::OP_VECTOR:
+					priority = 9;
 					break;
 
 				case Variant::OP_IN:

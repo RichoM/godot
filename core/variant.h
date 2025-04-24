@@ -343,6 +343,8 @@ public:
 		OP_OR,
 		OP_XOR,
 		OP_NOT,
+		// vectors
+		OP_VECTOR,
 		//containment
 		OP_IN,
 		OP_MAX

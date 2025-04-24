@@ -1409,6 +1409,9 @@ GDScriptParser::Node *GDScriptParser::_parse_expression(Node *p_parent, bool p_s
 			case GDScriptTokenizer::TK_CF_ELSE:
 				op = OperatorNode::OP_TERNARY_ELSE;
 				break;
+			case GDScriptTokenizer::TK_OP_VECTOR:
+				op = OperatorNode::OP_VECTOR;
+				break;
 			default:
 				valid = false;
 				break;
@@ -1512,6 +1515,10 @@ GDScriptParser::Node *GDScriptParser::_parse_expression(Node *p_parent, bool p_s
 					break;
 				case OperatorNode::OP_NOT_EQUAL:
 					priority = 8;
+					break;
+
+				case OperatorNode::OP_VECTOR:
+					priority = 9;
 					break;
 
 				case OperatorNode::OP_IN:
@@ -2063,6 +2070,9 @@ GDScriptParser::Node *GDScriptParser::_reduce_expression(Node *p_node, bool p_to
 				} break;
 				case OperatorNode::OP_BIT_XOR: {
 					_REDUCE_BINARY(Variant::OP_BIT_XOR);
+				} break;
+				case OperatorNode::OP_VECTOR: {
+					_REDUCE_BINARY(Variant::OP_VECTOR);
 				} break;
 				case OperatorNode::OP_TERNARY_IF: {
 					if (static_cast<ConstantNode *>(op->arguments[0])->value.booleanize()) {
@@ -6204,6 +6214,9 @@ Variant::Operator GDScriptParser::_get_variant_operation(const OperatorNode::Ope
 		case OperatorNode::OP_ASSIGN_SHIFT_RIGHT:
 		case OperatorNode::OP_SHIFT_RIGHT: {
 			return Variant::OP_SHIFT_RIGHT;
+		}
+		case OperatorNode::OP_VECTOR: {
+			return Variant::OP_VECTOR;
 		}
 		default: {
 			return Variant::OP_MAX;

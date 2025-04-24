@@ -384,6 +384,7 @@ public:
 			OP_BIT_AND,
 			OP_BIT_OR,
 			OP_BIT_XOR,
+			OP_VECTOR,
 			//ternary operators
 			OP_TERNARY_IF,
 			OP_TERNARY_ELSE,

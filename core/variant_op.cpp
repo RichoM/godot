@@ -801,6 +801,19 @@ void Variant::evaluate(const Operator &p_op, const Variant &p_a,
 			_RETURN_FAIL;
 		}
 
+		SWITCH_OP(math, OP_VECTOR, p_a.type) {
+			CASE_TYPE(math, OP_VECTOR, INT) {
+				_RETURN(Vector2(p_a, p_b));
+			}
+			CASE_TYPE(math, OP_VECTOR, REAL) {
+				_RETURN(Vector2(p_a, p_b));
+			}
+			CASE_TYPE(math, OP_VECTOR, VECTOR2) {
+				Vector2 v_a = p_a;
+				_RETURN(Vector3(v_a.x, v_a.y, p_b));
+			}
+			_RETURN_FAIL;
+		}
 		SWITCH_OP(math, OP_ADD, p_a.type) {
 			CASE_TYPE(math, OP_ADD, ARRAY) {
 				if (p_a.type != p_b.type)

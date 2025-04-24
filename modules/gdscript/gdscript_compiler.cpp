@@ -974,6 +974,11 @@ int GDScriptCompiler::_parse_expression(CodeGen &codegen, const GDScriptParser::
 						return -1;
 					}
 				} break;
+				case GDScriptParser::OperatorNode::OP_VECTOR: {
+					if (!_create_binary_operator(codegen, on, Variant::OP_VECTOR, p_stack_level)) {
+						return -1;
+					}
+				} break;
 				//shift
 				case GDScriptParser::OperatorNode::OP_SHIFT_LEFT: {
 					if (!_create_binary_operator(codegen, on, Variant::OP_SHIFT_LEFT, p_stack_level)) {

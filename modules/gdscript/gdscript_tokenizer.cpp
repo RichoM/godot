@@ -74,6 +74,7 @@ const char *GDScriptTokenizer::token_names[TK_MAX] = {
 	"'|'",
 	"'^'",
 	"'~'",
+	"'@'",
 	//"Plus Plus",
 	//"Minus Minus",
 	"if",
@@ -730,12 +731,13 @@ void GDScriptTokenizerText::_advance() {
 			} break;
 			case '@':
 				if (CharType(GETCHAR(1)) != '"' && CharType(GETCHAR(1)) != '\'') {
-					_make_error("Unexpected '@'");
-					return;
+					_make_token(TK_OP_VECTOR);
+					break;
+				} else {
+					INCPOS(1);
+					is_node_path = true;
+					FALLTHROUGH;
 				}
-				INCPOS(1);
-				is_node_path = true;
-				FALLTHROUGH;
 			case '\'':
 			case '"': {
 				if (GETCHAR(0) == '\'') {
