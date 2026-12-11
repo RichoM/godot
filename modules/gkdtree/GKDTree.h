@@ -8,8 +8,6 @@
 
 class GKDTree : public RefCounted {
 	GDCLASS(GKDTree, RefCounted);
-
-	int count;
 	
 	mutable KDTree tree;
 	point_t extract_point(const Variant &p) const;
@@ -19,13 +17,6 @@ protected:
 	static void _bind_methods();
 
 public:
-	void add(int p_value);
-	void reset();
-	int get_total() const;
-
-	GKDTree();
-
-	
 	void initialize(Array points) {
 		if (points.size() == 0) {
 			return;
@@ -39,11 +30,7 @@ public:
 		size = points.size();
 	}
 
-	Variant nearestPoint(const Variant &point);
-	Array neighborhood(const Variant &point, float rad) const;
-	int nearestPointIndex(const Variant &point);
-	PackedInt32Array neighborhoodIndices(const Variant &point, float rad);
-	int get_size() {
-		return size;
-	}
+	Variant nearest_point(const Variant &point);
+	int nearest_point_index(const Variant &point);
+	int get_size() { return size; }
 };

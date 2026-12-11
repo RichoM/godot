@@ -106,25 +106,4 @@ public:
 	point_t nearest_point(const point_t &pt);
 	size_t nearest_index(const point_t &pt);
 	pointIndex nearest_pointIndex(const point_t &pt);
-
-private:
-	void neighborhood_( //
-			const KDNodePtr &branch, //
-			const point_t &pt, //
-			const double &rad, //
-			const size_t &level, //
-			pointIndexArr &nbh);
-
-public:
-	pointIndexArr neighborhood( //
-			const point_t &pt, //
-			const double &rad);
-
-	pointVec neighborhood_points( //
-			const point_t &pt, //
-			const double &rad);
-
-	indexArr neighborhood_indices( //
-			const point_t &pt, //
-			const double &rad);
 };
